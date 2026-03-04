@@ -1,0 +1,35 @@
+# PaperPusher Configuration
+
+arxiv:
+  categories:
+    - cs.AI
+    - cs.LG
+    - cs.CL
+  keywords:
+    - transformer
+    - language model
+    - reinforcement learning
+    - neural network
+
+research_description: >
+  I research machine learning, particularly large language models,
+  reinforcement learning, and neural architecture design.
+  I'm interested in novel training methods, scaling laws,
+  and practical applications of AI systems.
+
+relevance_threshold: 5
+
+recipients:
+  - your-email@example.com
+
+smtp:
+  email: your-gmail@gmail.com
+  app_password: your-app-password-here
+
+animal_fact_urls:
+  - https://www.mentalfloss.com/article/86578/25-amazing-facts-about-animals
+  - https://www.natgeokids.com/uk/discover/animals/general-animals/15-cool-things-about-animals/
+
+# Set ANTHROPIC_API_KEY env var, or uncomment below:
+# claude:
+#   api_key: your-api-key-here

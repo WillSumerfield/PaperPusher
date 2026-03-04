@@ -1,0 +1,6 @@
+anthropic
+arxiv
+requests
+beautifulsoup4
+pyyaml
+jinja2
