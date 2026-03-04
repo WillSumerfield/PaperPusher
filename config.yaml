@@ -3,33 +3,50 @@
 arxiv:
   categories:
     - cs.AI
+    - cs.CV
     - cs.LG
-    - cs.CL
+    - cs.NE
+    - cs.RO
   keywords:
-    - transformer
-    - language model
-    - reinforcement learning
-    - neural network
+    - co-design
+    - codesign
+    - dexterous manipulation
+    - dexterous grasping
+    - sim-to-real
+    - sim2real
+    - morphology optimization
+    - hand design
+    - leaphand
+    - leap hand
+    - sample efficient
+    - differentiable simulation
+    - evolutionary optimization
+    - CMA-ES
+    - Bayesian optimization
+    - design space exploration
+    - action space exploration
+    - grasp synthesis
+    - tactile sensing
+    - visual grasping
+    - point cloud grasp
+    - grasp detection
+    - pose estimation
+    - depth grasp
 
 research_description: >
-  I research machine learning, particularly large language models,
-  reinforcement learning, and neural architecture design.
-  I'm interested in novel training methods, scaling laws,
-  and practical applications of AI systems.
+  Robotic co-design for dexterous manipulation (ARIA lab). Goal: sample/time-efficient co-design algorithm producing dexterous hands and morphologies.
+  Core interests: co-design, sim-to-real transfer, morphology optimization, dexterous grasping, differentiable simulation, evolutionary/Bayesian optimization, design space and RL exploration, planning, robustness. Hardware: LEAP hand and similar.
 
 relevance_threshold: 5
 
 recipients:
-  - your-email@example.com
+  - willsumerfield@gmail.com
 
 smtp:
-  email: your-gmail@gmail.com
-  app_password: your-app-password-here
+  email: willbot.robotson@gmail.com
+  app_password: jehp rfbh zudr tqaq
 
 animal_fact_urls:
-  - https://www.mentalfloss.com/article/86578/25-amazing-facts-about-animals
-  - https://www.natgeokids.com/uk/discover/animals/general-animals/15-cool-things-about-animals/
-
-# Set ANTHROPIC_API_KEY env var, or uncomment below:
-# claude:
-#   api_key: your-api-key-here
+  - https://www.discoverwildlife.com/animal-facts/facts-about-animals
+  - https://factanimal.com/animal-facts/
+  - https://kids.nationalgeographic.com/animals
