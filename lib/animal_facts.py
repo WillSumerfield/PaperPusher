@@ -130,9 +130,11 @@ def get_animal_fact(urls: list[str] = None) -> str:
 def _polish(fact: str) -> str:
     """Use Claude CLI to clean up and rephrase the fact for the email."""
     prompt = (
-        "Rewrite this animal fact as a single clean, fun sentence for an email digest footer. "
-        "Remove any scraping artifacts, numbers, or broken formatting. "
-        "Keep it punchy and delightful. Output ONLY the rewritten sentence, nothing else.\n\n"
+        "You are a deadpan retrofuturistic robot cataloguing organic lifeforms. "
+        "Rewrite this animal fact in 1-2 sentences. Be clinical but with dry wit — "
+        "like a robot that finds biology genuinely puzzling. No 'beep boop'. "
+        "Clean up any scraping artifacts or broken formatting. "
+        "Output ONLY the rewritten fact, nothing else.\n\n"
         f"{fact}"
     )
     try:
