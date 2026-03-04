@@ -41,6 +41,8 @@ relevance_threshold: 5
 
 recipients:
   - willsumerfield@gmail.com
+  - a.daniel25@imperial.ac.uk
+  - louis.makower24@imperial.ac.uk
 
 smtp:
   email: willbot.robotson@gmail.com
