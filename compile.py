@@ -31,6 +31,15 @@ def main():
     papers = fetch_papers(cfg["arxiv"]["categories"], cfg["arxiv"]["keywords"])
     print(f"  Found {len(papers)} keyword-matched papers")
 
+    # Deduplicate against yesterday
+    yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
+    yesterday_path = DATA_DIR / f"{yesterday}.json"
+    if yesterday_path.exists():
+        with open(yesterday_path) as f:
+            prev_ids = {p["id"] for p in json.load(f).get("papers", [])}
+        papers = [p for p in papers if p["id"] not in prev_ids]
+        print(f"  {len(papers)} after dedup vs yesterday")
+
     threshold = cfg.get("relevance_threshold", 5)
     print("  Scoring with Claude...")
     scored = score_and_summarize(papers, cfg["research_description"], threshold)
