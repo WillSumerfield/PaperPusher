@@ -62,10 +62,10 @@ TEMPLATE = Template("""\
   <div class="divider">- - - - - - - - - - - - - - - - - -</div>
 
   {% if papers %}
-  <div class="scan-header">&gt; SCAN COMPLETE // {{ papers|length }} MATCH{{ 'ES' if papers|length != 1 else '' }} FOUND</div>
+  <div class="scan-header">SCAN COMPLETE // {{ papers|length }} MATCH{{ 'ES' if papers|length != 1 else '' }} FOUND</div>
   {% for paper in papers %}
   <div class="paper">
-    <div class="paper-title">&gt; <a href="{{ paper.url }}">{{ paper.title }}</a></div>
+    <div class="paper-title"><a href="{{ paper.url }}">{{ paper.title }}</a></div>
     <div class="authors">{{ paper.authors[:3] | join(', ') }}{% if paper.authors | length > 3 %} et al.{% endif %}</div>
     <span class="score{% if paper.relevance_score >= 8 %} score-high{% endif %}">{{ paper.relevance_score }}/10</span>
     <div class="summary">{{ paper.summary }}</div>
@@ -73,17 +73,17 @@ TEMPLATE = Template("""\
   {% endfor %}
   {% else %}
   <div class="empty">
-    <div class="big">&gt; SCAN COMPLETE // 0 MATCHES</div>
+    <div class="big">SCAN COMPLETE // 0 MATCHES</div>
     No relevant papers detected. Entering standby until next cycle.
   </div>
   {% endif %}
 
   {% if weekly_top3 %}
   <div class="divider">- - - - - - - - - - - - - - - - - -</div>
-  <div class="weekly-header">&gt;&gt; WEEKLY TOP 3 // PRIORITY TARGETS</div>
+  <div class="weekly-header">WEEKLY TOP 3 // PRIORITY TARGETS</div>
   {% for paper in weekly_top3 %}
   <div class="paper weekly">
-    <div class="paper-title">&gt; <a href="{{ paper.url }}">{{ paper.title }}</a></div>
+    <div class="paper-title"><a href="{{ paper.url }}">{{ paper.title }}</a></div>
     <div class="authors">{{ paper.authors[:3] | join(', ') }}{% if paper.authors | length > 3 %} et al.{% endif %}</div>
     <span class="score score-high">{{ paper.relevance_score }}/10</span>
     <div class="summary">{{ paper.summary }}</div>
@@ -128,24 +128,24 @@ def build_email(papers: list[dict], animal_fact: str, date: str,
         "",
     ]
     if not papers:
-        lines.append("> SCAN COMPLETE // 0 MATCHES")
+        lines.append("SCAN COMPLETE // 0 MATCHES")
         lines.append("  No relevant papers detected. Entering standby until next cycle.")
         lines.append("")
     else:
-        lines.append(f"> SCAN COMPLETE // {len(papers)} MATCH{'ES' if len(papers) != 1 else ''} FOUND")
+        lines.append(f"SCAN COMPLETE // {len(papers)} MATCH{'ES' if len(papers) != 1 else ''} FOUND")
         lines.append("")
         for p in papers:
-            lines.append(f"> {p['title']}")
+            lines.append(p['title'])
             lines.append(f"  {p['url']}")
             lines.append(f"  [{p['relevance_score']}/10]")
             lines.append(f"  {p['summary']}")
             lines.append("")
 
     if weekly_top3:
-        lines.append(">> WEEKLY TOP 3 // PRIORITY TARGETS")
+        lines.append("WEEKLY TOP 3 // PRIORITY TARGETS")
         lines.append("")
         for p in weekly_top3:
-            lines.append(f"> {p['title']}")
+            lines.append(p['title'])
             lines.append(f"  [{p['relevance_score']}/10]")
             lines.append(f"  {p['summary']}")
             lines.append("")
