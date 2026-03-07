@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Load today's compiled JSON and send email digest."""
 
+import argparse
 import json
 from datetime import datetime
 from pathlib import Path
@@ -20,6 +21,10 @@ def load_config():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test", action="store_true", help="Send only to willsumerfield@gmail.com")
+    args = parser.parse_args()
+
     cfg = load_config()
     today = datetime.now().strftime("%Y-%m-%d")
     path = DATA_DIR / f"{today}.json"
@@ -41,11 +46,13 @@ def main():
     n = len(papers)
     subject = f"PaperPusher: {n} paper{'s' if n != 1 else ''} for {datetime.now().strftime('%b %-d')}"
 
-    print(f"Sending to {cfg['recipients']}...")
+    recipients = ["willsumerfield@gmail.com"] if args.test else cfg["recipients"]
+
+    print(f"Sending to {recipients}...")
     send_email(
         sender=cfg["smtp"]["email"],
         app_password=cfg["smtp"]["app_password"],
-        recipients=cfg["recipients"],
+        recipients=recipients,
         subject=subject,
         html=html,
         plaintext=plaintext,
