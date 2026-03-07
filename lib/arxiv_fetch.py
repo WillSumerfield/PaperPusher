@@ -29,7 +29,7 @@ def fetch_papers(categories: list[str], keywords: list[str]) -> list[dict]:
 
         papers.append({
             "id": result.entry_id,
-            "title": result.title,
+            "title": " ".join(result.title.split()),
             "authors": [a.name for a in result.authors],
             "abstract": result.summary,
             "url": result.entry_id,
