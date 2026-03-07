@@ -1,11 +1,15 @@
 import json
+import shutil
 import subprocess
+
+
+CLAUDE_BIN = shutil.which("claude") or "/home/willsumerfield/.local/bin/claude"
 
 
 def _claude(prompt: str, max_tokens: int = 4096) -> str:
     """Call Claude via CLI, return text output."""
     result = subprocess.run(
-        ["claude", "-p", "--output-format", "text", "--max-turns", "1"],
+        [CLAUDE_BIN, "-p", "--output-format", "text", "--max-turns", "1"],
         input=prompt,
         capture_output=True,
         text=True,
