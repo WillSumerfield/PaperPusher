@@ -40,13 +40,11 @@ research_description: >
 relevance_threshold: 5
 
 recipients:
-  - willsumerfield@gmail.com
-  - a.daniel25@imperial.ac.uk
-  - louis.makower24@imperial.ac.uk
+  - you@example.com
 
 smtp:
-  email: willbot.robotson@gmail.com
-  app_password: jehp rfbh zudr tqaq
+  email: yourbot@gmail.com
+  app_password: xxxx xxxx xxxx xxxx
 
 animal_fact_urls:
   - https://www.discoverwildlife.com/animal-facts/facts-about-animals

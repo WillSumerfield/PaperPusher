@@ -22,7 +22,7 @@ def load_config():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--test", action="store_true", help="Send only to willsumerfield@gmail.com")
+    parser.add_argument("--test", action="store_true", help="Send only to first recipient")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -46,7 +46,7 @@ def main():
     n = len(papers)
     subject = f"PaperPusher: {n} paper{'s' if n != 1 else ''} for {datetime.now().strftime('%b %-d')}"
 
-    recipients = ["willsumerfield@gmail.com"] if args.test else cfg["recipients"]
+    recipients = [cfg["recipients"][0]] if args.test else cfg["recipients"]
 
     print(f"Sending to {recipients}...")
     send_email(
